@@ -545,7 +545,6 @@
 //     </section>
 //   );
 // }
-
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
@@ -576,9 +575,9 @@ export default function CarAuctionDetail({ car }) {
   const tCars = useTranslations("Cars");
   const isUrgent = Boolean(car?.isEndingSoon || car?.urgent);
 
-  const basePrice = Number(car.currentPrice) || 0;
-  const stepValue = Number(car.minBid) || 500;
-  const initialBids = Number(car.bidsCount) || 0;
+  const basePrice = Number(car?.currentPrice) || 0;
+  const stepValue = Number(car?.minBid) || 500;
+  const initialBids = Number(car?.bidsCount) || 0;
 
   const [currentPrice, setCurrentPrice] = useState(basePrice);
   const [bidsCount, setBidsCount] = useState(initialBids);
@@ -592,6 +591,17 @@ export default function CarAuctionDetail({ car }) {
   const imageRef = useRef(null);
 
   useEffect(() => {
+    setCurrentPrice(Number(car?.currentPrice) || 0);
+    setBidsCount(Number(car?.bidsCount) || 0);
+    setBidAmount((Number(car?.minBid) || 500) * 5);
+  }, [car?.id, car?.currentPrice, car?.bidsCount, car?.minBid]);
+
+  useEffect(() => {
+    if (!car?.image) {
+      setIsImageLoading(true);
+      return;
+    }
+
     const img = imageRef.current;
     if (img?.complete && img?.naturalWidth > 0) {
       setIsImageLoading(false);
@@ -615,19 +625,26 @@ export default function CarAuctionDetail({ car }) {
       cancelAnimationFrame(frame);
       clearTimeout(fallbackTimer);
     };
-  }, [car.image, selectedSlot]);
+  }, [car?.image, selectedSlot]);
 
   const containerRef = useRef(null);
   const progressBarRef = useRef(null);
   const priceRef = useRef(null);
 
-  const carTitle = tCars.has(car.titleKey) ? tCars(car.titleKey) : car.model;
-  const cityLabel = tCars.has(car.cityKey) ? tCars(car.cityKey) : car.cityKey;
-  const conditionLabel = tCars.has(car.conditionKey)
-    ? tCars(car.conditionKey)
-    : car.conditionKey;
+  const carTitle =
+    car?.titleKey && tCars.has(car.titleKey)
+      ? tCars(car.titleKey)
+      : car?.model || "";
+  const cityLabel =
+    car?.cityKey && tCars.has(car.cityKey)
+      ? tCars(car.cityKey)
+      : car?.cityKey || "";
+  const conditionLabel =
+    car?.conditionKey && tCars.has(car.conditionKey)
+      ? tCars(car.conditionKey)
+      : car?.conditionKey || "";
 
-  const vatRate = car.vatRate ?? 0.15;
+  const vatRate = car?.vatRate ?? 0.15;
   const vatAmount = Number((bidAmount * vatRate).toFixed(2));
   const totalAmount = Number((currentPrice + bidAmount + vatAmount).toFixed(2));
 
@@ -678,7 +695,7 @@ export default function CarAuctionDetail({ car }) {
           progressBarRef.current,
           { width: "0%" },
           {
-            width: `${car.progressPercent ?? 95}%`,
+            width: `${car?.progressPercent ?? 95}%`,
             duration: 0.85,
             ease: "power2.out",
             delay: 0.15,
@@ -688,7 +705,7 @@ export default function CarAuctionDetail({ car }) {
     }, containerRef);
 
     return () => ctx.revert();
-  }, [car.id, car.progressPercent]);
+  }, [car?.id, car?.progressPercent]);
 
   const animatePriceChange = () => {
     if (!priceRef.current) return;
@@ -725,7 +742,7 @@ export default function CarAuctionDetail({ car }) {
     }
   };
 
-  const slots = car.gallerySlots || [0, 1, 2, 3];
+  const slots = car?.gallerySlots || [0, 1, 2, 3];
 
   return (
     <section
@@ -739,8 +756,10 @@ export default function CarAuctionDetail({ car }) {
           href="/"
           className="hover:text-brand-green transition-colors inline-flex items-center gap-1"
         >
-          <AiOutlineHome className="md:text-base text-sm shrink-0" />
-          <span className="leading-none">{t("home")}</span>
+          <div className="inline-flex items-center gap-1 leading-none">
+            <AiOutlineHome className="md:text-base text-sm shrink-0 block" />
+            <span className="leading-none">{t("home")}</span>
+          </div>
         </Link>
         {isRtl ? (
           <FiChevronLeft className="text-gray-400 shrink-0" />
@@ -767,12 +786,13 @@ export default function CarAuctionDetail({ car }) {
         <div className="gsap-stagger lg:col-span-6 flex flex-col gap-3">
           <div
             onClick={() => {
+              if (!car?.image) return;
               setSelectedSlot(null);
               setLightboxOpen(true);
             }}
             className="group relative w-full aspect-[16/10] rounded-xl overflow-hidden border border-gray-200 bg-gray-100 cursor-pointer shadow-xs"
           >
-            {isImageLoading && (
+            {(isImageLoading || !car?.image) && (
               <div className="absolute inset-0 z-10 flex items-center justify-center bg-gray-100">
                 <div className="flex items-center">
                   <span className="w-5 aspect-square rounded-full bg-[#fe2c55] loader-dot-clockwise" />
@@ -781,38 +801,43 @@ export default function CarAuctionDetail({ car }) {
               </div>
             )}
 
-            <Image
-              ref={imageRef}
-              src={car.image}
-              alt={carTitle}
-              fill
-              onLoadStart={() => {
-                if (
-                  !imageRef.current?.complete ||
-                  imageRef.current?.naturalWidth === 0
-                ) {
-                  setIsImageLoading(true);
-                }
-              }}
-              onLoad={() => setIsImageLoading(false)}
-              onError={() => setIsImageLoading(false)}
-              className={`object-cover transition-all duration-500 group-hover:scale-[1.03] ${
-                isImageLoading ? "opacity-0" : "opacity-100"
-              }`}
-              sizes="(max-width: 1024px) 100vw, 600px"
-              priority
-            />
+            {car?.image && (
+              <Image
+                ref={imageRef}
+                src={car.image}
+                alt={carTitle || "Car"}
+                fill
+                onLoadStart={() => {
+                  if (
+                    !imageRef.current?.complete ||
+                    imageRef.current?.naturalWidth === 0
+                  ) {
+                    setIsImageLoading(true);
+                  }
+                }}
+                onLoad={() => setIsImageLoading(false)}
+                onError={() => setIsImageLoading(false)}
+                className={`object-cover transition-all duration-500 group-hover:scale-[1.03] ${
+                  isImageLoading ? "opacity-0" : "opacity-100"
+                }`}
+                sizes="(max-width: 1024px) 100vw, 600px"
+                priority
+              />
+            )}
 
             {/* City Badge */}
-            <span className="absolute top-3 start-3 z-20 bg-brand-purple text-white text-[11px] font-bold px-3 py-1 rounded-md shadow-xs">
-              {cityLabel}
-            </span>
+            {cityLabel && (
+              <span className="absolute top-3 start-3 z-20 bg-brand-purple text-white text-[11px] font-bold px-3 py-1 rounded-md shadow-xs">
+                {cityLabel}
+              </span>
+            )}
 
             {/* Next Arrow Overlay */}
             <button
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
+                if (!car?.image) return;
                 setSelectedSlot(null);
                 setLightboxOpen(true);
               }}
@@ -856,11 +881,11 @@ export default function CarAuctionDetail({ car }) {
               <div
                 ref={progressBarRef}
                 className="h-full bg-brand-purple rounded-full"
-                style={{ width: `${car.progressPercent ?? 95}%` }}
+                style={{ width: `${car?.progressPercent ?? 95}%` }}
               />
             </div>
             <span className="text-xs font-bold text-gray-950 shrink-0">
-              %{car.progressPercent ?? 95}
+              %{car?.progressPercent ?? 95}
             </span>
           </div>
 
@@ -873,7 +898,7 @@ export default function CarAuctionDetail({ car }) {
               <span
                 className={`font-bold ${isUrgent ? "font-brand-red" : "font-brand-purple"}`}
               >
-                {formatCountdownText(car.timeLeft)}
+                {formatCountdownText(car?.timeLeft)}
               </span>
             </p>
             <p className="text-xs sm:text-sm font-bold flex items-center gap-x-1">
@@ -1030,7 +1055,7 @@ export default function CarAuctionDetail({ car }) {
                       {t("model")}
                     </p>
                     <p className="text-sm font-bold text-gray-950">
-                      {car.model}
+                      {car?.model}
                     </p>
                   </div>
                 </div>
@@ -1056,7 +1081,7 @@ export default function CarAuctionDetail({ car }) {
                       {t("company")}
                     </p>
                     <p className="text-sm font-bold text-gray-950">
-                      {t(car.companyNameKey || "sevenCar")}
+                      {t(car?.companyNameKey || "sevenCar")}
                     </p>
                   </div>
                 </div>
@@ -1068,7 +1093,7 @@ export default function CarAuctionDetail({ car }) {
                       {t("kilometers")}
                     </p>
                     <p className="text-sm font-bold text-gray-950">
-                      {car.kilometers}
+                      {car?.kilometers}
                     </p>
                   </div>
                 </div>
@@ -1119,7 +1144,7 @@ export default function CarAuctionDetail({ car }) {
       <CarImageLightbox
         isOpen={lightboxOpen}
         onClose={() => setLightboxOpen(false)}
-        image={car.image}
+        image={car?.image}
         title={carTitle}
       />
     </section>

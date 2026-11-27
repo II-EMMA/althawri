@@ -26,8 +26,10 @@ export default function PrivacyPolicyPage() {
             href="/"
             className="inline-flex items-center gap-1.5 hover:text-brand-green transition-colors"
           >
-            <AiOutlineHome className="md:text-base text-sm shrink-0" />
-            <span className="leading-none">{t("home")}</span>
+            <div className="inline-flex items-center gap-1.5 leading-none">
+              <AiOutlineHome className="md:text-base text-sm shrink-0 block" />
+              <span className="leading-none">{t("home")}</span>
+            </div>
           </Link>
 
           {isRtl ? (

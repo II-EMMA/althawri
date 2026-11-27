@@ -32,8 +32,10 @@ export default function TermsAndConditionsPage() {
             href="/"
             className="hover:text-brand-green transition-colors inline-flex items-center gap-1"
           >
-            <AiOutlineHome className="md:text-base text-sm shrink-0" />
-            <span className="leading-none">{t("home")}</span>
+            <div className="inline-flex items-center gap-1 leading-none">
+              <AiOutlineHome className="md:text-base text-sm shrink-0 block" />
+              <span className="leading-none">{t("home")}</span>
+            </div>
           </Link>
           {isRtl ? (
             <IoChevronBack className="text-xs text-gray-400" />

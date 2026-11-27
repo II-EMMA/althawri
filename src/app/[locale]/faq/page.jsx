@@ -119,8 +119,10 @@ export default function FAQPage() {
           href="/"
           className="hover:text-brand-green transition-colors inline-flex items-center gap-1"
         >
-          <AiOutlineHome className="md:text-base text-sm shrink-0" />
-          <span className="leading-none">{t("home")}</span>
+          <div className="inline-flex items-center gap-1 leading-none">
+            <AiOutlineHome className="md:text-base text-sm shrink-0 block" />
+            <span className="leading-none">{t("home")}</span>
+          </div>
         </Link>
         <IoChevronBack className="text-xs text-gray-400" />
         <span className="text-gray-900 font-semibold">{t("title")}</span>
@@ -203,9 +205,10 @@ export default function FAQPage() {
                 >
                   <div className="pt-2 pb-5 text-start">
                     <div
-                      className={`${!isRtl && "text-end"} mx-5 pt-3 border-t border-gray-300 text-gray-600 text-sm leading-relaxed`}
+                      dir={!isRtl ? "ltr" : undefined}
+                      className={`${!isRtl && "text-left"} mx-5 pt-3 border-t border-gray-300 text-gray-600 text-sm leading-relaxed`}
                     >
-                      {!isRtl && "."} {item.a}
+                      {item.a} {!isRtl && "."}
                     </div>
                   </div>
                 </div>

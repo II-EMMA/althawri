@@ -58,7 +58,15 @@ async function CarDetailContent({ params }) {
 
 export default function AuctionCarDetailPage({ params }) {
   return (
-    <Suspense fallback={<div className="p-8 text-center">Loading...</div>}>
+    <Suspense
+      fallback={
+        <main className="min-h-screen bg-gray-50 pt-4 md:px-8 px-4">
+          <CarAuctionDetail car={null} />
+          <CarAuctionDetailBottom car={null} bidders={[]} />
+          <SimilarVehicles cars={[]} />
+        </main>
+      }
+    >
       <CarDetailContent params={params} />
     </Suspense>
   );
