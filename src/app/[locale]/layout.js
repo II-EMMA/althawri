@@ -16,7 +16,7 @@ const tajawal = Tajawal({
 });
 
 export const metadata = {
-  title: "Mootery Auctions",
+  title: "MOOTERY AUCTIONS",
   description: "NVP",
 };
 export function generateStaticParams() {

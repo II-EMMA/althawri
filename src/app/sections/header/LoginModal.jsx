@@ -156,8 +156,8 @@ export default function LoginModal({ isOpen, onClose, onOpenRegister }) {
       );
       gsap.fromTo(
         modalRef.current,
-        { opacity: 0, scale: 0.95, y: 12 },
-        { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "power2.out" },
+        { opacity: 0, scale: 0.98, y: -36 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.32, ease: "power2.out" },
       );
     }
 
@@ -194,9 +194,9 @@ export default function LoginModal({ isOpen, onClose, onOpenRegister }) {
     if (backdropRef.current && modalRef.current) {
       gsap.to(modalRef.current, {
         opacity: 0,
-        scale: 0.95,
-        y: 10,
-        duration: 0.2,
+        scale: 0.98,
+        y: -36,
+        duration: 0.22,
         ease: "power2.in",
       });
       gsap.to(backdropRef.current, {
@@ -300,9 +300,24 @@ export default function LoginModal({ isOpen, onClose, onOpenRegister }) {
             </h3>
             <p className="text-xs text-gray-500 mb-7">{t("subtitle")}</p>
 
+            {/* Error Summary Box */}
+            {error && (
+              <div className="w-full bg-[#fde8ec] border border-[#fbcdd5] rounded-xl p-3.5 mb-5 text-start">
+                <ul className="list-disc list-inside space-y-1 text-xs text-[#ce2c4b] font-medium">
+                  <li>{t("invalidPhoneSummary")}</li>
+                </ul>
+              </div>
+            )}
+
             {/* Phone Input Row + Country Dropdown */}
             <div ref={dropdownRef} className="w-full relative">
-              <div className="w-full flex items-center border border-gray-200 rounded-lg bg-white focus-within:border-brand-green transition-colors">
+              <div
+                className={`w-full flex items-center border rounded-lg bg-white transition-colors ${
+                  error
+                    ? "border-red-400 bg-red-50/20"
+                    : "border-gray-200 focus-within:border-brand-green"
+                }`}
+              >
                 <input
                   type="tel"
                   value={phone}

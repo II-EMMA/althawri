@@ -754,12 +754,10 @@ export default function CarAuctionDetail({ car }) {
       <nav className="gsap-stagger flex items-center justify-start gap-1.5 text-sm text-gray-600 mb-3 py-4">
         <Link
           href="/"
-          className="hover:text-brand-green transition-colors inline-flex items-center gap-1"
+          className="hover:text-brand-green transition-colors inline-grid grid-flow-col auto-cols-max items-center gap-1"
         >
-          <div className="inline-flex items-center gap-1 leading-none">
-            <AiOutlineHome className="md:text-base text-sm shrink-0 block" />
-            <span className="leading-none">{t("home")}</span>
-          </div>
+          <AiOutlineHome className="md:text-base text-sm shrink-0" />
+          <span className="leading-[1.15]">{t("home")}</span>
         </Link>
         {isRtl ? (
           <FiChevronLeft className="text-gray-400 shrink-0" />

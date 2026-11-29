@@ -212,7 +212,7 @@ export default function FilterSidebar({
       className={
         isDrawer
           ? "fixed start-0 w-72 max-w-[85vw] z-40 bg-white shadow-xl border-e border-gray-100 overflow-y-auto text-right flex flex-col justify-between will-change-transform"
-          : "lg:block hidden w-52.75 mx-2 bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden text-right"
+          : "xl:block hidden w-52.75 mx-2 bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden text-right"
       }
     >
       <div>
