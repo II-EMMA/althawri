@@ -754,10 +754,12 @@ export default function CarAuctionDetail({ car }) {
       <nav className="gsap-stagger flex items-center justify-start gap-1.5 text-sm text-gray-600 mb-3 py-4">
         <Link
           href="/"
-          className="hover:text-brand-green transition-colors inline-grid grid-flow-col auto-cols-max items-center gap-1"
+          className="hover:text-brand-green transition-colors inline-flex items-center gap-1"
         >
-          <AiOutlineHome className="md:text-base text-sm shrink-0" />
-          <span className="leading-[1.15]">{t("home")}</span>
+          <AiOutlineHome className="md:text-base text-sm shrink-0 block" />
+          <span className="inline-flex items-center leading-[1.25]">
+            {t("home")}
+          </span>
         </Link>
         {isRtl ? (
           <FiChevronLeft className="text-gray-400 shrink-0" />
@@ -917,10 +919,10 @@ export default function CarAuctionDetail({ car }) {
 
               <div className="space-y-7 mt-6.5 lg:text-sm text-base border-b border-gray-200 pb-3.5">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-gray-700 font-medium">
+                  <span className="text-gray-950 font-semibold">
                     {t("currentPrice")} :
                   </span>
-                  <span ref={priceRef} className="font-bold text-gray-950">
+                  <span ref={priceRef} className="font-bold text-brand-purple">
                     {currentPrice.toFixed(2)}
                   </span>
                   <span className="font-gray-1 font-bold">{t("currency")}</span>
@@ -932,10 +934,10 @@ export default function CarAuctionDetail({ car }) {
                 </div>
 
                 <div className="flex items-center gap-1.5">
-                  <span className="text-gray-700 font-medium">
+                  <span className="text-gray-950 font-semibold">
                     {t("bidIncrement")} :
                   </span>
-                  <span className="font-bold text-gray-900">
+                  <span className="font-bold text-brand-purple">
                     {stepValue.toFixed(2)}
                   </span>
                   <span className="font-gray-1 font-bold">{t("currency")}</span>
@@ -947,10 +949,10 @@ export default function CarAuctionDetail({ car }) {
                 </div>
 
                 <div className="flex items-center gap-1.5">
-                  <span className="text-gray-700 font-medium">
+                  <span className="text-gray-950 font-semibold">
                     {t("vatAmount")} :
                   </span>
-                  <span className="font-bold text-gray-900">
+                  <span className="font-bold text-brand-purple">
                     {vatAmount.toFixed(2)}
                   </span>
                   <span className="font-gray-1 font-bold">{t("currency")}</span>
@@ -962,10 +964,10 @@ export default function CarAuctionDetail({ car }) {
                 </div>
 
                 <div className="flex items-center gap-1.5 pt-1">
-                  <span className="text-gray-800 font-semibold">
+                  <span className="text-gray-950 font-semibold">
                     {t("total")} :
                   </span>
-                  <span className="font-extrabold text-gray-950">
+                  <span className="font-extrabold text-brand-purple">
                     {totalAmount.toFixed(2)}
                   </span>
                   <span className="font-gray-1 font-semibold">
