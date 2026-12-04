@@ -185,11 +185,11 @@ body {
     align-items: center;
     vertical-align: middle;
   }
+
   .flex-align-fix > span,
   .flex-align-fix > p {
     display: inline-block;
-    transform: translateY(
-      -0.5px
-    ); /* تعويض بسيط دقيق لـ baseline العربي على Chrome Android */
+    line-height: 1;
+    transform: translateY(-0.5px);
   }
 }
