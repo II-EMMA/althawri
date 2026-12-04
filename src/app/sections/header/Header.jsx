@@ -66,7 +66,7 @@ export default function Header() {
               alt="World Icon"
               className="w-5 h-5 object-contain shrink-0 block"
             />
-            <span className="inline-flex items-center text-gray-1 text-base font-medium leading-[1.25]">
+            <span className="h-5 inline-flex items-center text-gray-1 text-base font-medium leading-none">
               {localeLabel}
             </span>
           </Link>

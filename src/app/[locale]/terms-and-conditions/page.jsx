@@ -32,8 +32,8 @@ export default function TermsAndConditionsPage() {
             href="/"
             className="hover:text-brand-green transition-colors inline-flex items-center gap-1"
           >
-            <AiOutlineHome className="md:text-base text-sm shrink-0 block" />
-            <span className="inline-flex items-center leading-[1.25]">
+            <AiOutlineHome className="w-3.5 h-3.5 md:w-4 md:h-4 shrink-0 block" />
+            <span className="inline-flex items-center leading-none">
               {t("home")}
             </span>
           </Link>

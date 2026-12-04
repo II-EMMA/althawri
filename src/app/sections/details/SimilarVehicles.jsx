@@ -28,7 +28,11 @@ export default function SimilarVehicles({ cars = [] }) {
         {cars.length > 0 && (
           <Link
             href="/auctions"
-            className="bg-brand-green hover:opacity-90 text-white font-bold text-xs md:text-sm px-6 py-2 rounded-lg shadow-2xs transition-all cursor-pointer shrink-0 inline-grid grid-flow-col auto-cols-max items-center justify-center leading-none"
+            scroll={true}
+            onClick={() => {
+              window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+            }}
+            className="bg-brand-green hover:opacity-90 text-white font-bold text-xs md:text-sm px-6 py-2 rounded-lg shadow-2xs transition-all cursor-pointer shrink-0 inline-flex items-center justify-center leading-none"
           >
             {t("more")}
           </Link>
