@@ -178,3 +178,18 @@ body {
 .loader-dot-counter {
   animation: counter-clockwise 1200ms infinite linear;
 }
+
+@layer utilities {
+  .flex-align-fix {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+  }
+  .flex-align-fix > span,
+  .flex-align-fix > p {
+    display: inline-block;
+    transform: translateY(
+      -0.5px
+    ); /* تعويض بسيط دقيق لـ baseline العربي على Chrome Android */
+  }
+}

@@ -24,12 +24,10 @@ export default function AboutPage() {
         >
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 hover:font-brand-green transition-colors"
+            className="flex-align-fix gap-1.5 hover:font-brand-green transition-colors"
           >
             <AiOutlineHome className="w-3.5 h-3.5 md:w-4 md:h-4 shrink-0 block" />
-            <span className="inline-flex items-center leading-none">
-              {t("home")}
-            </span>
+            <span>{t("home")}</span>
           </Link>
           {isRtl ? (
             <FiChevronLeft className="text-gray-400 shrink-0" />

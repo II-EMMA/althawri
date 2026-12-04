@@ -57,7 +57,7 @@ export default function Header() {
           <Link
             href={pathname}
             locale={targetLocale}
-            className="inline-flex items-center gap-1.5 cursor-pointer"
+            className="inline-flex items-center gap-1.5 h-6 cursor-pointer"
           >
             <Image
               src={WorldIcon}
@@ -66,7 +66,7 @@ export default function Header() {
               alt="World Icon"
               className="w-5 h-5 object-contain shrink-0 block"
             />
-            <span className="h-5 inline-flex items-center text-gray-1 text-base font-medium leading-none">
+            <span className="inline-block text-gray-1 text-base font-medium leading-none translate-y-[1px]">
               {localeLabel}
             </span>
           </Link>
