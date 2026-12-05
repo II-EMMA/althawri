@@ -26,7 +26,7 @@ export default function AboutPage() {
             href="/"
             className="flex-align-fix gap-1.5 hover:font-brand-green transition-colors"
           >
-            <AiOutlineHome className="w-3.5 h-3.5 md:w-4 md:h-4 shrink-0 block" />
+            <AiOutlineHome className="w-3.5 h-3.5 md:w-4 md:h-4 shrink-0 block translate-y-[-0.5px]" />
             <span>{t("home")}</span>
           </Link>
           {isRtl ? (
