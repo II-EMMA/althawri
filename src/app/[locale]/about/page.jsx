@@ -1,15 +1,14 @@
-"use client";
-
 import React from "react";
-import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { AiOutlineHome } from "react-icons/ai";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
-export default function AboutPage() {
-  const locale = useLocale();
+export default async function AboutPage({ params }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "AboutPage" });
   const isRtl = locale === "ar";
-  const t = useTranslations("AboutPage");
 
   return (
     <main

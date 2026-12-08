@@ -12,7 +12,7 @@ const tajawal = Tajawal({
   subsets: ["arabic", "latin"],
   weight: ["300", "400", "500", "700", "800"],
   variable: "--font-tajawal",
-  // display: "swap",
+  display: "swap",
 });
 
 export const metadata = {
@@ -32,7 +32,7 @@ export default async function LocaleLayout({ children, params }) {
 
   setRequestLocale(locale);
   const messages = await getMessages();
-  const dir = locale === "ar" ? "lrt" : "rtl";
+  const dir = locale === "ar" ? "ltr" : "rtl";
 
   return (
     <html lang={locale} dir={dir} suppressHydrationWarning>

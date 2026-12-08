@@ -1,15 +1,16 @@
-"use client";
+// "use client";
 
 import React from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AiOutlineHome } from "react-icons/ai";
 import { IoChevronBack, IoChevronForward } from "react-icons/io5";
 import { Link } from "@/i18n/navigation";
 
-export default function TermsAndConditionsPage() {
-  const locale = useLocale();
+export default async function TermsAndConditionsPage({ params }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "TermsAndConditions" });
   const isRtl = locale === "ar";
-  const t = useTranslations("TermsAndConditions");
 
   const sections = [
     { titleKey: "section1Title", itemsKey: "section1Items" },

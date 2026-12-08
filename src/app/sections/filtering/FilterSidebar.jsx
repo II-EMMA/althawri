@@ -6,6 +6,7 @@ import { FiPlus, FiMinus, FiCheck } from "react-icons/fi";
 import gsap from "gsap";
 import GreenBtn from "@/app/components/GreenBtn";
 import { IoClose } from "react-icons/io5";
+import Link from "next/link";
 
 export default function FilterSidebar({
   isDrawer = false,
@@ -606,7 +607,15 @@ export default function FilterSidebar({
 
       {/* Search Submit Button */}
       <div className="p-4 bg-white border-t border-gray-100">
-        <GreenBtn className="w-full py-3 text-sm">{t("searchButton")}</GreenBtn>
+        <Link href="/auctions">
+          <GreenBtn
+            className="w-full py-3 text-sm"
+            type="button"
+            onClick={handleSmoothClose}
+          >
+            {t("searchButton")}
+          </GreenBtn>
+        </Link>
       </div>
     </aside>
   );
@@ -648,7 +657,7 @@ function FilterSection({
       <div className="flex justify-between items-center p-4">
         <button
           onClick={() => onToggle(sectionKey, contentRef)}
-          className="w-full flex items-center gap-x-1 text-gray-700 hover:bg-gray-50/50 transition-colors"
+          className="w-full flex items-center gap-x-2.5 text-gray-700 hover:bg-gray-50/50 transition-colors"
         >
           <div className="flex items-center gap-2">
             {isOpen ? (
@@ -662,11 +671,13 @@ function FilterSection({
             )}
           </div>
           <span
-            className={
-              isOpen
-                ? "text-brand-green font-bold text-sm"
-                : "font-bold font-gray-1 text-sm"
-            }
+            className={`
+            translate-y-px
+              ${
+                isOpen
+                  ? "text-brand-green font-bold text-sm"
+                  : "font-bold font-gray-1 text-sm"
+              }`}
           >
             {title}
           </span>

@@ -5,56 +5,13 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import gsap from "gsap";
-
-import Company1 from "@/assets/images/company-1.jpg";
-import Company2 from "@/assets/images/company-2.jpg";
-import Company3 from "@/assets/images/company-3.jpg";
-import Company4 from "@/assets/images/company-4.jpg";
-import Company5 from "@/assets/images/company-5.png";
-import Company6 from "@/assets/images/company-6.jpg";
-import Company7 from "@/assets/images/company-7.jpg";
-import Company8 from "@/assets/images/company-8.jpg";
-import Company9 from "@/assets/images/company-9.jpg";
-import Company10 from "@/assets/images/company-10.jpg";
-import Company11 from "@/assets/images/company-11.jpg";
-import Company12 from "@/assets/images/company-12.jpg";
-import Company13 from "@/assets/images/company-13.jpg";
-import Company14 from "@/assets/images/company-14.jpg";
-import Company15 from "@/assets/images/company-15.jpg";
-import Company16 from "@/assets/images/company-16.jpg";
-import Company17 from "@/assets/images/company-17.jpg";
-import Company18 from "@/assets/images/company-18.jpg";
-import Company19 from "@/assets/images/company-19.jpg";
-import Company20 from "@/assets/images/company-20.jpg";
+import { companies } from "@/data/Companies";
 
 export default function BrandsSlider() {
   const t = useTranslations("Companies");
   const trackRef = useRef(null);
   const currentXRef = useRef(0);
   const [isHovered, setIsHovered] = useState(false);
-
-  const companies = [
-    Company1,
-    Company2,
-    Company3,
-    Company4,
-    Company5,
-    Company6,
-    Company7,
-    Company8,
-    Company9,
-    Company10,
-    Company11,
-    Company12,
-    Company13,
-    Company14,
-    Company15,
-    Company16,
-    Company17,
-    Company18,
-    Company19,
-    Company20,
-  ];
 
   const stepSize = 300; // Pixels per step
 
@@ -116,7 +73,7 @@ export default function BrandsSlider() {
         {/* Left Arrow Button (Appears on Hover) */}
         <button
           onClick={() => slideStep("left")}
-          className={`absolute left-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 bg-white shadow-lg border border-gray-100 text-gray-700 rounded-full flex items-center justify-center transition-all duration-300 ${
+          className={`absolute left-2 top-1/2 -translate-y-1/2 z-20 cursor-pointer w-10 h-10 bg-white shadow-lg border border-gray-100 text-gray-700 rounded-full flex items-center justify-center transition-all duration-300 ${
             isHovered
               ? "opacity-100 translate-x-0"
               : "opacity-0 -translate-x-3 pointer-events-none"
@@ -152,7 +109,7 @@ export default function BrandsSlider() {
         {/* Right Arrow Button (Appears on Hover) */}
         <button
           onClick={() => slideStep("right")}
-          className={`absolute right-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 bg-white shadow-lg border border-gray-100 text-gray-700 rounded-full flex items-center justify-center transition-all duration-300 ${
+          className={`absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer z-20 w-10 h-10 bg-white shadow-lg border border-gray-100 text-gray-700 rounded-full flex items-center justify-center transition-all duration-300 ${
             isHovered
               ? "opacity-100 translate-x-0"
               : "opacity-0 translate-x-3 pointer-events-none"

@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -28,6 +26,47 @@ export default function Footer() {
   const locale = useLocale();
   const isRtl = locale === "ar";
   const t = useTranslations("Footer");
+
+  const quickLinks = [
+    { href: "/", label: t("quickLinks.home") },
+    { href: "/auctions", label: t("quickLinks.cars") },
+  ];
+
+  const companyLinks = [
+    { href: "/about", label: t("companyLinks.about") },
+    { href: "/contact", label: t("companyLinks.contact") },
+    { href: "/faq", label: t("companyLinks.faq") },
+    { href: "/privacy-policy", label: t("companyLinks.privacy") },
+    { href: "/terms-and-conditions", label: t("companyLinks.terms") },
+  ];
+
+  const socialLinks = [
+    {
+      href: "https://www.youtube.com/channel/UCAEnvNnTTJe2afkQVofoEXQ",
+      label: "YouTube",
+      Icon: FaYoutube,
+    },
+    {
+      href: "https://www.instagram.com/Mooterysa",
+      label: "Instagram",
+      Icon: FaInstagram,
+    },
+    {
+      href: "https://x.com/Mooterysa",
+      label: "Twitter",
+      Icon: FaTwitter,
+    },
+    {
+      href: "https://www.snapchat.com/@mootry0?locale=ar",
+      label: "Snapchat",
+      Icon: FaSnapchat,
+    },
+    {
+      href: "https://www.tiktok.com/@al.thury?_t=8kgAl1xikQH&_r=1",
+      label: "TikTok",
+      Icon: FaTiktok,
+    },
+  ];
 
   return (
     <footer
@@ -74,22 +113,16 @@ export default function Footer() {
               {t("quickLinksTitle")}
             </h3>
             <ul className="space-y-2.5 text-xs text-white opacity-95">
-              <li>
-                <Link
-                  href="/"
-                  className="hover:text-brand-green transition-colors"
-                >
-                  {t("quickLinks.home")}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/auctions"
-                  className="hover:text-brand-green transition-colors"
-                >
-                  {t("quickLinks.cars")}
-                </Link>
-              </li>
+              {quickLinks.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="hover:text-brand-green transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -99,46 +132,16 @@ export default function Footer() {
               {t("companyTitle")}
             </h3>
             <ul className="space-y-2.5 text-xs text-white opacity-95">
-              <li>
-                <Link
-                  href="/about"
-                  className="hover:text-brand-green transition-colors"
-                >
-                  {t("companyLinks.about")}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/contact"
-                  className="hover:text-brand-green transition-colors"
-                >
-                  {t("companyLinks.contact")}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/faq"
-                  className="hover:text-brand-green transition-colors"
-                >
-                  {t("companyLinks.faq")}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/privacy-policy"
-                  className="hover:text-brand-green transition-colors"
-                >
-                  {t("companyLinks.privacy")}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/terms-and-conditions"
-                  className="hover:text-brand-green transition-colors"
-                >
-                  {t("companyLinks.terms")}
-                </Link>
-              </li>
+              {companyLinks.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="hover:text-brand-green transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -172,51 +175,18 @@ export default function Footer() {
 
             {/* Social Icons */}
             <div className="flex items-center justify-end lg:justify-start gap-5 pt-2 text-white">
-              <a
-                target="_blank"
-                rel="noopener noreferrer"
-                href="https://www.youtube.com/channel/UCAEnvNnTTJe2afkQVofoEXQ"
-                aria-label="YouTube"
-                className="hover:text-brand-green transition-colors text-lg"
-              >
-                <FaYoutube />
-              </a>
-              <a
-                target="_blank"
-                rel="noopener noreferrer"
-                href="https://www.instagram.com/Mooterysa"
-                aria-label="Instagram"
-                className="hover:text-brand-green transition-colors text-lg"
-              >
-                <FaInstagram />
-              </a>
-              <a
-                target="_blank"
-                rel="noopener noreferrer"
-                href="https://x.com/Mooterysa"
-                aria-label="Twitter"
-                className="hover:text-brand-green transition-colors text-lg"
-              >
-                <FaTwitter />
-              </a>
-              <a
-                target="_blank"
-                rel="noopener noreferrer"
-                href="https://www.snapchat.com/@mootry0?locale=ar"
-                aria-label="Snapchat"
-                className="hover:text-brand-green transition-colors text-lg"
-              >
-                <FaSnapchat />
-              </a>
-              <a
-                target="_blank"
-                rel="noopener noreferrer"
-                href="https://www.tiktok.com/@al.thury?_t=8kgAl1xikQH&_r=1"
-                aria-label="TikTok"
-                className="hover:text-brand-green transition-colors text-lg"
-              >
-                <FaTiktok />
-              </a>
+              {socialLinks.map(({ href, label, Icon }) => (
+                <a
+                  key={label}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href={href}
+                  aria-label={label}
+                  className="hover:text-brand-green transition-colors text-lg"
+                >
+                  <Icon />
+                </a>
+              ))}
             </div>
           </div>
         </div>

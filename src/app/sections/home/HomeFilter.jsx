@@ -18,6 +18,23 @@ const SORT_IDS = [
   "kilometers",
 ];
 
+const SORT_DIRECTIONS = [
+  {
+    order: "asc",
+    ariaLabel: "Sort Ascending",
+    Icon: IoMdArrowDropup,
+    mobileIconClass: "w-4 h-4",
+    desktopIconClass: "w-5 h-5",
+  },
+  {
+    order: "desc",
+    ariaLabel: "Sort Descending",
+    Icon: IoMdArrowDropdown,
+    mobileIconClass: "w-4 h-4",
+    desktopIconClass: "w-5 h-5",
+  },
+];
+
 export default function HomeFilter() {
   const locale = useLocale();
   const t = useTranslations("Filter");
@@ -52,9 +69,7 @@ export default function HomeFilter() {
         dir={isRtl ? "rtl" : "ltr"}
         className="w-full bg-white rounded-md shadow-sm border border-gray-100 px-4 py-3"
       >
-        {/* ----------------- UNDER LG SCREEN LAYOUT (Reversed Order + Icons Hidden < md) ----------------- */}
         <div className="flex lg:hidden items-center justify-between gap-2">
-          {/* First in DOM (Right in RTL / Left in LTR): Sort By Dropdown + Funnel + View Icons */}
           <div className="flex items-center gap-2.5">
             <div
               className={`hidden md:flex items-center gap-1.5 ${
@@ -145,34 +160,25 @@ export default function HomeFilter() {
             </div>
           </div>
 
-          {/* Second in DOM (Left in RTL / Right in LTR): Sort Order Arrows + Reset */}
           <div className="flex items-center gap-2.5">
             <div className="flex items-center gap-1">
-              <button
-                type="button"
-                onClick={() => setSortOrder("asc")}
-                aria-label="Sort Ascending"
-                className={`w-7 h-7 rounded flex items-center justify-center transition-all duration-200 ease-in-out active:scale-90 cursor-pointer ${
-                  sortOrder === "asc"
-                    ? "bg-brand-green text-white shadow-sm"
-                    : "bg-gray-100 text-gray-500 hover:bg-gray-200"
-                }`}
-              >
-                <IoMdArrowDropup className="w-4 h-4" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setSortOrder("desc")}
-                aria-label="Sort Descending"
-                className={`w-7 h-7 rounded flex items-center justify-center transition-all duration-200 ease-in-out active:scale-90 cursor-pointer ${
-                  sortOrder === "desc"
-                    ? "bg-brand-green text-white shadow-sm"
-                    : "bg-gray-100 text-gray-500 hover:bg-gray-200"
-                }`}
-              >
-                <IoMdArrowDropdown className="w-4 h-4" />
-              </button>
+              {SORT_DIRECTIONS.map(
+                ({ order, ariaLabel, Icon, mobileIconClass }) => (
+                  <button
+                    key={order}
+                    type="button"
+                    onClick={() => setSortOrder(order)}
+                    aria-label={ariaLabel}
+                    className={`w-7 h-7 rounded flex items-center justify-center transition-all duration-200 ease-in-out active:scale-90 cursor-pointer ${
+                      sortOrder === order
+                        ? "bg-brand-green text-white shadow-sm"
+                        : "bg-gray-100 text-gray-500 hover:bg-gray-200"
+                    }`}
+                  >
+                    <Icon className={mobileIconClass} />
+                  </button>
+                ),
+              )}
             </div>
 
             <button
@@ -186,11 +192,8 @@ export default function HomeFilter() {
           </div>
         </div>
 
-        {/* ----------------- LG AND ABOVE DESKTOP LAYOUT (Unchanged) ----------------- */}
         <div className="hidden lg:flex flex-wrap items-center justify-between gap-4">
-          {/* Right/Left Section: View Toggle + Sort By Options */}
           <div className="flex flex-wrap items-center gap-3">
-            {/* Grid / List View Switcher */}
             <div
               className={`flex items-center gap-2 ${
                 isRtl
@@ -225,7 +228,6 @@ export default function HomeFilter() {
               </button>
             </div>
 
-            {/* Sort Label */}
             <div
               className={`flex items-center gap-1.5 ${isRtl ? "ml-1" : "mr-1"}`}
             >
@@ -242,7 +244,6 @@ export default function HomeFilter() {
               </span>
             </div>
 
-            {/* Sort Filter Pills */}
             <div className="flex flex-wrap items-center gap-2">
               {SORT_IDS.map((id) => {
                 const isActive = activeSort === id;
@@ -264,40 +265,29 @@ export default function HomeFilter() {
             </div>
           </div>
 
-          {/* Left/Right Section: Asc/Desc Toggle + Reset Button */}
           <div
             className={`flex items-center gap-4 ${isRtl ? "mr-auto" : "ml-auto"}`}
           >
-            {/* Ascending / Descending Buttons */}
             <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => setSortOrder("asc")}
-                aria-label="Sort Ascending"
-                className={`w-8 h-8 rounded flex items-center justify-center transition-all duration-200 ease-in-out active:scale-90 cursor-pointer ${
-                  sortOrder === "asc"
-                    ? "bg-brand-green text-white shadow-sm"
-                    : "bg-gray-100 text-gray-500 hover:bg-gray-200"
-                }`}
-              >
-                <IoMdArrowDropup className="w-5 h-5" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setSortOrder("desc")}
-                aria-label="Sort Descending"
-                className={`w-8 h-8 rounded flex items-center justify-center transition-all duration-200 ease-in-out active:scale-90 cursor-pointer ${
-                  sortOrder === "desc"
-                    ? "bg-brand-green text-white shadow-sm"
-                    : "bg-gray-100 text-gray-500 hover:bg-gray-200"
-                }`}
-              >
-                <IoMdArrowDropdown className="w-5 h-5" />
-              </button>
+              {SORT_DIRECTIONS.map(
+                ({ order, ariaLabel, Icon, desktopIconClass }) => (
+                  <button
+                    key={order}
+                    type="button"
+                    onClick={() => setSortOrder(order)}
+                    aria-label={ariaLabel}
+                    className={`w-8 h-8 rounded flex items-center justify-center transition-all duration-200 ease-in-out active:scale-90 cursor-pointer ${
+                      sortOrder === order
+                        ? "bg-brand-green text-white shadow-sm"
+                        : "bg-gray-100 text-gray-500 hover:bg-gray-200"
+                    }`}
+                  >
+                    <Icon className={desktopIconClass} />
+                  </button>
+                ),
+              )}
             </div>
 
-            {/* Reset Button */}
             <button
               type="button"
               onClick={handleReset}

@@ -7,6 +7,7 @@ import Money from "@/assets/images/money.png";
 import Hands from "@/assets/images/hands.png";
 import Cash from "@/assets/images/cash.png";
 import Car from "@/assets/images/car.png";
+import GreenUnderLineText from "@/app/components/GreenUnderLineText";
 
 export default async function PurchaseCycle({ dir }) {
   const t = await getTranslations("PurchaseCycle");
@@ -22,10 +23,9 @@ export default async function PurchaseCycle({ dir }) {
   return (
     <section className="py-16 max-w-7xl mx-auto px-15 text-center bg-white my-8">
       {/* Title with green underline */}
+
       <div className="flex justify-center mb-16">
-        <h2 className="text-xl font-bold font-gray-1 pb-2 border-b-2 border-brand-green inline-block">
-          {t("title")}
-        </h2>
+        <GreenUnderLineText>{t("title")}</GreenUnderLineText>
       </div>
 
       {/* Steps Flow Container using Grid for precise dead-center spacing */}

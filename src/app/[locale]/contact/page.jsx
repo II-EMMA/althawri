@@ -1,7 +1,5 @@
-"use client";
-
 import React from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AiOutlineHome } from "react-icons/ai";
 import { IoChevronBack } from "react-icons/io5";
 import { HiOutlineLocationMarker } from "react-icons/hi";
@@ -10,10 +8,11 @@ import { FaWhatsapp } from "react-icons/fa";
 import { Link } from "@/i18n/navigation";
 import { LuHeadphones } from "react-icons/lu";
 
-export default function ContactUsPage() {
-  const locale = useLocale();
+export default async function ContactUsPage({ params }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "ContactUs" });
   const isRtl = locale === "ar";
-  const t = useTranslations("ContactUs");
 
   return (
     <div

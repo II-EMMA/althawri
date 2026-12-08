@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import BID from "@/assets/icons/bid.png";
 import CheckFile from "@/assets/icons/check-file.svg";
-import Currancy from "@/assets/icons/currancy.svg";
+// import Currancy from "@/assets/icons/currancy.svg";
 import Dollar from "@/assets/icons/dollar.png";
 import { CiStar } from "react-icons/ci";
 import { FiClock } from "react-icons/fi";
