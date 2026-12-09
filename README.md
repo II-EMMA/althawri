@@ -4,7 +4,7 @@ A modern, high-performance web application built as an MVP replica of [Al-Thawri
 
 ---
 
-## Project Diagram
+## System Architecture
 
 <img width="8907" height="10717" alt="diagram-1" src="https://github.com/user-attachments/assets/1d35f8dc-a9d5-4002-98b9-844b13f432cd" />
 
@@ -126,10 +126,3 @@ Directory structure:
 * **Deployment:** Vercel
 
 ---
-
-## System Architecture
-
-> *Placeholder: Once you paste your GitDiagram visual or Mermaid code, a detailed architectural breakdown and diagram will appear here.*
-
-```text
-[Paste Mermaid.js diagram from GitDiagram or link to ./public/architecture.png]
