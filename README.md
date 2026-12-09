@@ -1,6 +1,6 @@
-# Al-Thawri — Real Estate & Property Platform (MVP)
+# Al-Thawri — Auction Platform (MVP)
 
-A modern, high-performance web application built as an MVP replica of [Al-Thawri](https://www.althawri.com/), designed to showcase real estate listings, property projects, and interactive user journeys with responsive UI and smooth front-end architecture.
+A modern, high-performance web application built as an MVP replica of [Al-Thawri](https://www.althawri.com/), designed to showcase car auction showrooms, and interactive user journeys with responsive UI and smooth front-end architecture.
 
 ---
 
@@ -110,7 +110,7 @@ Directory structure:
 ## Key Features
 
 * **Responsive Multi-Device UI:** Mobile-first layouts engineered for seamless browsing across desktop, tablet, and mobile viewports.
-* **Property & Project Showcase:** Structured sections highlighting featured developments, architectural details, and key property specifications.
+* **Auction & Project Showcase:** Structured sections highlighting featured developments, architectural details, and key auction specifications.
 * **Interactive Navigation & Filtering:** Smooth page transitions, intuitive header/footer navigation, and streamlined user flows for exploring listings.
 * **RTL / Localization Ready:** Structured typography and layout alignment tailored for Arabic and bilingual real estate audiences.
 * **Optimized Asset Delivery:** Fast image loading and clean component architecture powered by Next.js.
