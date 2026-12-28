@@ -12,94 +12,93 @@ A modern, high-performance web application built as an MVP replica of [Al-Thawri
 
 ## Project Structure
 
-Directory structure:
-└── ii-emma-althawri/
-    ├── README.md
-    ├── eslint.config.mjs
-    ├── jsconfig.json
-    ├── next.config.mjs
-    ├── package.json
-    ├── messages/
-    │   └── en.json
-    └── src/
-        ├── proxy.js
-        ├── app/
-        │   ├── [locale]/
-        │   │   ├── globals.css
-        │   │   ├── layout.js
-        │   │   ├── page.js
-        │   │   ├── about/
-        │   │   │   └── page.jsx
-        │   │   ├── auctions/
-        │   │   │   ├── page.jsx
-        │   │   │   └── [id]/
-        │   │   │       └── page.jsx
-        │   │   ├── contact/
-        │   │   │   └── page.jsx
-        │   │   ├── faq/
-        │   │   │   └── page.jsx
-        │   │   ├── privacy-policy/
-        │   │   │   └── page.jsx
-        │   │   └── terms-and-conditions/
-        │   │       └── page.jsx
-        │   ├── components/
-        │   │   ├── BrandCard.jsx
-        │   │   ├── CarCard.jsx
-        │   │   ├── FilterDropdown.jsx
-        │   │   ├── FilterForm.jsx
-        │   │   ├── FilterSection.jsx
-        │   │   ├── FloatingActionButtons.jsx
-        │   │   ├── GreenBorderBtn.jsx
-        │   │   ├── GreenBtn.jsx
-        │   │   ├── PartnersFilter.jsx
-        │   │   └── StatusFilter.jsx
-        │   └── sections/
-        │       ├── brands/
-        │       │   ├── BrandsSlider.jsx
-        │       │   ├── BrowseBrands.jsx
-        │       │   └── PurchaseCycle.jsx
-        │       ├── cards/
-        │       │   ├── AuctionCard.jsx
-        │       │   └── ShowCards.jsx
-        │       ├── details/
-        │       │   ├── CarAuctionDetail.jsx
-        │       │   ├── CarAuctionDetailBottom.jsx
-        │       │   ├── CarImageLightbox.jsx
-        │       │   └── SimilarVehicles.jsx
-        │       ├── filtering/
-        │       │   └── FilterSidebar.jsx
-        │       ├── footer/
-        │       │   └── Footer.jsx
-        │       ├── header/
-        │       │   ├── Header.jsx
-        │       │   ├── LoginModal.jsx
-        │       │   ├── RegisterModal.jsx
-        │       │   └── VerifyOtpModal.jsx
-        │       ├── hero/
-        │       │   ├── Hero.jsx
-        │       │   └── HeroFilter.jsx
-        │       └── home/
-        │           └── HomeFilter.jsx
-        ├── assets/
-        │   └── images/
-        │       ├── car-1.webp
-        │       ├── car-2.webp
-        │       ├── car-3.webp
-        │       ├── jmc-logo.webp
-        │       └── kn-logo.webp
-        ├── context/
-        │   └── FilterContext.js
-        ├── data/
-        │   ├── auctionsData.js
-        │   ├── BidsData.js
-        │   └── Countries.jsx
-        └── i18n/
-            ├── navigation.js
-            ├── request.js
-            └── routing.js
+```text
+ii-emma-althawri/
+├── README.md
+├── eslint.config.mjs
+├── jsconfig.json
+├── next.config.mjs
+├── package.json
+├── messages/
+│   └── en.json
+└── src/
+    ├── proxy.js
+    ├── app/
+    │   └── [locale]/
+    │       ├── globals.css
+    │       ├── layout.js
+    │       ├── page.js
+    │       ├── about/
+    │       │   └── page.jsx
+    │       ├── auctions/
+    │       │   ├── page.jsx
+    │       │   └── [id]/
+    │       │       └── page.jsx
+    │       ├── contact/
+    │       │   └── page.jsx
+    │       ├── faq/
+    │       │   └── page.jsx
+    │       ├── privacy-policy/
+    │       │   └── page.jsx
+    │       └── terms-and-conditions/
+    │           └── page.jsx
+    ├── assets/
+    │   └── images/
+    │       ├── car-1.webp
+    │       ├── car-2.webp
+    │       ├── car-3.webp
+    │       ├── jmc-logo.webp
+    │       └── kn-logo.webp
+    ├── components/
+    │   ├── BrandCard.jsx
+    │   ├── CarCard.jsx
+    │   ├── FilterDropdown.jsx
+    │   ├── FilterForm.jsx
+    │   ├── FilterSection.jsx
+    │   ├── FloatingActionButtons.jsx
+    │   ├── GreenBorderBtn.jsx
+    │   ├── GreenBtn.jsx
+    │   ├── PartnersFilter.jsx
+    │   ├── StatusFilter.jsx
+    │   └── sections/
+    │       ├── brands/
+    │       │   ├── BrandsSlider.jsx
+    │       │   ├── BrowseBrands.jsx
+    │       │   └── PurchaseCycle.jsx
+    │       ├── cards/
+    │       │   ├── AuctionCard.jsx
+    │       │   └── ShowCards.jsx
+    │       ├── details/
+    │       │   ├── CarAuctionDetail.jsx
+    │       │   ├── CarAuctionDetailBottom.jsx
+    │       │   ├── CarImageLightbox.jsx
+    │       │   └── SimilarVehicles.jsx
+    │       ├── filtering/
+    │       │   └── FilterSidebar.jsx
+    │       ├── footer/
+    │       │   └── Footer.jsx
+    │       ├── header/
+    │       │   ├── Header.jsx
+    │       │   ├── LoginModal.jsx
+    │       │   ├── RegisterModal.jsx
+    │       │   └── VerifyOtpModal.jsx
+    │       ├── hero/
+    │       │   ├── Hero.jsx
+    │       │   └── HeroFilter.jsx
+    │       └── home/
+    │           └── HomeFilter.jsx
+    ├── context/
+    │   └── FilterContext.js
+    ├── data/
+    │   ├── auctionsData.js
+    │   ├── BidsData.js
+    │   └── Countries.jsx
+    └── i18n/
+        ├── navigation.js
+        ├── request.js
+        └── routing.js
 
----
-
+```
 ## Live Demo
 
 * **Production URL:** https://mootery-auction.vercel.app
